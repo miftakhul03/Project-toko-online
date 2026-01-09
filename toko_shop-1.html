@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tugas Web SukaShop - Toko Online Shopee</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .header {
+            border: 1px solid #333;
+            padding: 20px;
+        }
+
+        .logo {
+            float: left;
+            margin: 0;
+            text-align: center; 
+        }
+        
+        .logo img {
+            height: 120px; 
+            margin-bottom: 5px; 
+            display: block; 
+            margin-left: auto; 
+            margin-right: auto;
+        }
+        
+        .logo span {
+            font-size: 30px; 
+            font-weight: bold;
+            display: block;
+        }
+
+        .menu {
+            float: right;
+            list-style: none;
+            margin: 0;
+            padding: 0; 
+            margin-top: 50px; 
+        }
+
+        .menu li {
+            display: inline-block;
+            margin-left: 20px;
+        }
+        
+        .menu a {
+            text-decoration: none; 
+            color: blue; 
+        }
+
+        .menu a:hover {
+            color: darkblue; 
+            text-decoration: underline;
+        }
+        
+        .header::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .banner {
+            background-color: #ddd;
+            height: 150px;
+            margin: 20px 0;
+            border: 2px solid #aaa;
+            padding: 10px;
+            box-sizing: border-box;
+            text-align: center;
+        }
+
+        .main-wrapper::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .sidebar {
+            width: 20%;
+            float: left;
+            border: 1px solid #666;
+            padding: 10px;
+            box-sizing: border-box;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .sidebar a {
+            text-decoration: none; 
+            color: blue; 
+        }
+        
+        .content {
+            width: 75%;
+            float: right;
+            margin-left: 5%; 
+        }
+
+        /* --- CSS BADGE & HARGA --- */
+        .price {
+            color: #e74c3c;
+            font-weight: bold;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 14px;
+        }
+
+        .badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .badge.best { background: #27ae60; }
+
+        .category-section {
+            clear: both;
+            padding-top: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-section h3 {
+            border-bottom: 2px solid #ee4d2d;
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+        }
+
+        .product-list::after {
+            content: "";
+            display: block;
+            clear: both;
+        }
+
+        .content .product-link {
+            display: block;
+            float: left; 
+            width: 23.5%; 
+            margin-right: 2%; 
+            text-decoration: none; 
+            color: inherit; 
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .content .product-link:nth-child(4n) { margin-right: 0; }
+
+        .content .product {
+            border: 1px solid #333;
+            padding: 10px; 
+            box-sizing: border-box;
+            text-align: center; 
+            background-color: #fff;
+            min-height: 420px;
+        }
+
+        .content .product:hover {
+            border-color: #ee4d2d; 
+            box-shadow: 0 0 5px rgba(238, 77, 45, 0.5);
+        }
+        
+        .content .product p { font-weight: bold; margin-bottom: 10px; color: #333; }
+        
+        .content .product img {
+            width: 100%; 
+            max-width: 130px; 
+            height: auto;
+            margin-bottom: 10px;
+            display: block;
+            margin: 15px auto 10px auto;
+        }
+
+        .deskripsi-produk {
+            font-size: 13px; 
+            text-align: left;
+            font-weight: normal;
+            color: black;
+            line-height: 1.4;
+        }
+
+        .link-url-maba {
+            display: block;
+            font-size: 11px;
+            color: #ee4d2d; 
+            text-decoration: underline;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        /* --- KONTAK & RESPONSIVE --- */
+        #kontak-section {
+            display: none; 
+            clear: both;
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #999;
+            background-color: #fff;
+        }
+        #kontak-section:target { display: block; animation: slideDown 0.4s ease-out; }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .contact-info, .contact-form { width: 48%; float: left; box-sizing: border-box; }
+        .contact-info { margin-right: 4%; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; }
+        .btn-kirim { width: 100%; padding: 10px; background: #333; color: #fff; border: none; font-weight: bold; cursor: pointer; }
+        .footer { clear: both; margin-top: 20px; padding: 15px; background-color: #eee; text-align: center; border: 1px solid #999; }
+    </style>
+</head>
+<body id="home">
+
+    <div class="header">
+        <h1 class="logo">
+            <img src="c:\Users\dell\Pictures\logo.jpg" alt="SukaShop">
+            <span>SukaShop</span>
+        </h1>
+        <ul class="menu">
+            <li><a href="#home">Home</a></li> 
+            <li><a href="#kategori-elektronik">Produk</a></li>
+            <li><a href="#kontak-section">Kontak</a></li>
+        </ul>
+    </div>
+
+    <div class="banner">
+        <h2>Selamat Datang di SukaShop!</h2>
+        <p>Beli Gadget & Fashion Favoritmu via Shopee</p>
+    </div>
+
+    <div class="main-wrapper">
+        <div class="sidebar">
+            <h3>Kategori</h3>
+            <ul>
+                <li><a href="#kategori-elektronik">Elektronik</a></li>
+                <li><a href="#kategori-fashion">Fashion</a></li>
+                <li><a href="#kategori-aksesoris">Aksesoris</a></li>
+            </ul>
+        </div>
+        
+        <div class="content">
+            
+            <div id="kategori-elektronik" class="category-section">
+                <h3>Elektronik</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>samsung galaxy a56</p>
+                            <img src="c:\Users\dell\Pictures\samsung galaxy a56.jpg" alt="samsung galaxy a56">
+                            <p class="old-price">Rp 5.759.000</p>
+                            <p class="price">Rp 5.6999.050</p>
+                            <div class="deskripsi-produk"> <b>deskripsi :</b><br>Samsung Galaxy A56 5G memiliki spesifikasi unggulan seperti layar Super AMOLED 6.7 inci 120Hz, chipset Exynos 1580, RAM 8GB/12GB, penyimpanan 128GB/256GB, kamera utama 50MP (OIS), baterai 5000mAh dengan fast charging 45W, serta ketahanan IP67 dan desain premium dengan Gorilla Glass Victus+.</div>
+                            <a href="https://id.shp.ee/C3JfKvX" target="_blank" class="link-url-maba">https://s.shopee.co.id/Lgk5xzylC</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge best">BEST SELLER</span>
+                        <div class="product">
+                            <p>samsung galaxy s25 fe</p>
+                            <img src="c:\Users\dell\Pictures\samsung galaxy s25 fe.jpg" alt="samsung galaxy s25 fe">
+                            <p class="price">Rp 9.499.050</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>samsung galaxy s25 fe ialah smartphone "entry flagship" terjangkau yang menawarkan fitur kelas atas seperti layar Dynamic AMOLED 2X 120Hz 6.7 inci, prosesor kuat (Exynos 2400), triple kamera 50MP, baterai 4900mAh, dan fitur Galaxy AI lengkap, dengan desain lebih tipis dan ringan dari pendahulunya, menjadikannya paket seimbang antara performa premium dan harga bersahabat dengan daya tahan baterai awet.</div>
+                            <a href="https://id.shp.ee/xRdYg29" target="_blank" class="link-url-maba">https://s.shopee.co.id/BNJttiFUU</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kategori-fashion" class="category-section">
+                <h3>Fashion</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>sandal cross classic crush clog</p>
+                            <img src="c:\Users\dell\Pictures\sandal cross classic crush clog.jpg" alt="sandal cross classic crush clog">
+                            <p class="old-price">Rp 1.299.000</p>
+                            <p class="price">Rp 954.000</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Sandal Crocs Classic Crush Clog adalah versi lebih bold dari Crocs klasik, menawarkan sol platform tebal sekitar 5cm untuk tambahan tinggi dan gaya, dengan kenyamanan khas Crocs berkat material Croslite yang ringan dan empuk, serta desain ikonik yang bisa dikustomisasi dengan Jibbitz pada lubang-lubangnya</div>
+                            <a href="https://id.shp.ee/Uis7zjj" target="_blank" class="link-url-maba">https://s.shopee.co.id/20oy5fe5wn</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <div class="product">
+                            <p>kemeja corduroy yuruma</p>
+                            <img src="c:\Users\dell\Pictures\kemeja corduroy yuruma.jpg" alt="kemeja corduroy yuruma">
+                            <p class="price">Rp 95.600</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Sneakers stylish dengan teknologi insole empuk yang nyaman digunakan jalan-jalan seharian. Desain minimalis yang mudah dipadukan dengan celana apapun, baik untuk acara santai maupun semi-formal.</div>
+                            <a href="https://id.shp.ee/9Enpj5b" target="_blank" class="link-url-maba">https://s.shopee.co.id/10wQtvxYfy</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge best">TERLARIS</span>
+                        <div class="product">
+                            <p>celana cutbray lotus</p>
+                            <img src="c:\Users\dell\Pictures\celana cutbray lotus.jpg" alt="celana cutbray lotus">
+                            <p class="price">Rp 88.172</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>Kemeja corduroy wanita adalah atasan berlengan panjang berbahan kain corduroy yang khas dengan tekstur bergaris vertikal (rib) timbul, memberikan tampilan vintage yang chic, hangat, dan nyaman dipakai karena lembut serta sering kali memiliki potongan longgar atau oversize agar stylish saat dipakai sendiri atau sebagai outer.</div>
+                            <a href="https://id.shp.ee/8TKWQkq" target="_blank" class="link-url-maba">https://s.shopee.co.id/1qVXthvxQ0</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <div class="product">
+                            <p>tas coraldaisy</p>
+                            <img src="c:\Users\dell\Pictures\tas coraldaisy.jpg" alt="tas coraldaisy">
+                            <p class="price">Rp 127.399</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>tas wanita yang menawarkan desain stylish dengan material kulit PU, seringkali berbentuk bucket bag atau sling bag modern, ringan, memiliki ruang penyimpanan praktis (termasuk saku resleting dan saku kecil di dalam), dan tersedia dalam berbagai warna menarik, cocok untuk gaya kasual hingga semi-formal sehari-hari dengan sentuhan elegan dan trendi.</div>
+                            <a href="https://id.shp.ee/pb4fwTT" target="_blank" class="link-url-maba">https://s.shopee.co.id/70De3IEYNX</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="kategori-aksesoris" class="category-section">
+                <h3>Aksesoris</h3>
+                <div class="product-list">
+                    <div class="product-link">
+                        <div class="product">
+                            <p>jam tangan smartwatch</p>
+                            <img src="c:\Users\dell\Pictures\jam tangan smartwatch.jpg" alt="jam tangan smartwatch">
+                            <p class="price">Rp 135.520</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>jam tangan dengan seri jam tangan pintar populer yang hadir dengan fitur utama layar besar (AMOLED/HD), Bluetooth Call, pemantauan kesehatan (detak jantung, oksigen darah), mode olahraga, NFC, tahan air (IP67/IP68), dan kompatibel dengan Android/iOS, seringkali menawarkan wireless charging serta kustomisasi watch face untuk gaya hidup aktif dengan harga terjangkau.</div>
+                            <a href="https://id.shp.ee/n5YfiB4" target="_blank" class="link-url-maba">https://s.shopee.co.id/5VOqGtBrHA</a>
+                        </div>
+                    </div>
+                    <div class="product-link">
+                        <span class="badge">DISKON</span>
+                        <div class="product">
+                            <p>kacamata cateye photocromic</p>
+                            <img src="c:\Users\dell\Pictures\kacamata cateye photocromic.jpg" alt="kacamata cateye photocromic">
+                            <p class="old-price">Rp 99.204</p>
+                            <p class="price">Rp 89.121</p>
+                            <div class="deskripsi-produk"> <b>deskripsi:</b><br>kacamata dengan bingkai ciri khas sudut luar atas yang meruncing ke atas menyerupai mata kucing, memberikan kesan klasik, feminin, elegan, dan glamor.</div>
+                            <a href="https://id.shp.ee/F4L1K3t
+                            " target="_blank" class="link-url-maba">https://s.shopee.co.id/40a2UR9tTB</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="kontak-section">
+            <div class="contact-info">
+                <h3>Informasi Kontak</h3>
+                <p><strong>Alamat:</strong><br>Jl. Informatika No. 10,<br>Yogyakarta</p>
+                <p><strong>Email:</strong><br>info@sukashop.com</p>
+                <p><small>Klik <b>Home</b> untuk menutup bagian ini.</small></p>
+            </div>
+            <div class="contact-form">
+                <h3>Kirim Pesan</h3>
+                <form action="#">
+                    <label>Nama</label>
+                    <input type="text" placeholder="Nama Anda">
+                    <label>Email</label>
+                    <input type="email" placeholder="Email Anda">
+                    <label>Pesan</label>
+                    <textarea rows="3" placeholder="Pesan..."></textarea>
+                    <button type="button" class="btn-kirim">KIRIM PESAN</button>
+                </form>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+    </div> 
+    
+    <div class="footer">
+        <p>&copy; 2025 SukaShop - Belanja Shopee Jadi Mudah</p>
+    </div>
+
+</body>
+</html>
